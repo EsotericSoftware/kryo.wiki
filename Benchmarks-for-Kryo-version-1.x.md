@@ -1,5 +1,3 @@
-# Benchmarks for version 1.x
-
 The results below were obtained using the [thrift-protobuf-compare project](http://code.google.com/p/thrift-protobuf-compare/). There you will find the source for the benchmarks used to generate the charts displayed here. The project also has a [benchmarking page](http://code.google.com/p/thrift-protobuf-compare/wiki/Benchmarking) that compares 20+ Java serialization libraries, including Kryo.
 
 Besides the benchmark project linked above, a project called [memcached-session-manager](http://code.google.com/p/memcached-session-manager/) has done some [additional benchmarking](http://code.google.com/p/memcached-session-manager/wiki/SerializationStrategyBenchmark).

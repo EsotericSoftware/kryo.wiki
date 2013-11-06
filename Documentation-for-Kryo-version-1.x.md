@@ -1,5 +1,3 @@
-# Documentation for version 1.x
-
 Note this documentation is for an old version of Kryo which has been retired to "branches" in git. See the [home page](https://github.com/EsotericSoftware/kryo) for the latest documentation.
 
 Please use the [Kryo discussion group](http://groups.google.com/group/kryo-users) for support.
@@ -8,7 +6,7 @@ Please use the [Kryo discussion group](http://groups.google.com/group/kryo-users
 
 Kryo is a fast and efficient object graph serialization framework for Java. The goals of the project are speed, efficiency, and an easy to use API. The project is useful any time objects need to be persisted, whether to a file, database, or over the network.
 
-Kryo is competitive with other serialization projects. See [Benchmarks-for-Kryo-version-1.x](Benchmarks-for-Kryo-version-1.x) for charts and more.
+Kryo is competitive with other serialization projects. See [benchmarks for kryo version 1.x](Benchmarks for Kryo version 1.x) for charts and more.
 
 If you are planning to use Kryo for network communication, the [KryoNet](http://code.google.com/p/kryonet/) project may prove useful.
 
