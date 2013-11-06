@@ -1,6 +1,6 @@
 # Documentation for version 1.x
 
-Note this documentation is for an old version of Kryo which has been retired to "branches" in SVN. See the [home page](http://code.google.com/p/kryo) for the latest documentaiton.
+Note this documentation is for an old version of Kryo which has been retired to "branches" in git. See the [home page](https://github.com/EsotericSoftware/kryo) for the latest documentation.
 
 Please use the [Kryo discussion group](http://groups.google.com/group/kryo-users) for support.
 
@@ -8,7 +8,7 @@ Please use the [Kryo discussion group](http://groups.google.com/group/kryo-users
 
 Kryo is a fast and efficient object graph serialization framework for Java. The goals of the project are speed, efficiency, and an easy to use API. The project is useful any time objects need to be persisted, whether to a file, database, or over the network.
 
-Kryo is competitive with other serialization projects. See V1Benchmarks for charts and more.
+Kryo is competitive with other serialization projects. See [Benchmarks-for-Kryo-version-1.x](Benchmarks-for-Kryo-version-1.x) for charts and more.
 
 If you are planning to use Kryo for network communication, the [KryoNet](http://code.google.com/p/kryonet/) project may prove useful.
 
@@ -105,7 +105,7 @@ For Kryo to automatically serialize objects, it must know what serializer to use
 If register is called with no serializer, one is automatically chosen by `Kryo.newSerializer`, according to this table:
 
 <table>
-  <tr><td>**Type**</td><td>**Serializer**</td></tr>
+  <tr><td><strong>Type</strong></td><td><strong>Serializer</strong></td></tr>
   <tr><td>array</td><td>ArraySerializer</td></tr>
   <tr><td>Enum</td><td>EnumSerializer</td></tr>
   <tr><td>Collection</td><td>CollectionSerializer</td></tr>

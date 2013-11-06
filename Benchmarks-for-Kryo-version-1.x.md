@@ -8,10 +8,8 @@ Besides the benchmark project linked above, a project called [memcached-session-
 
 Google's [protobuf project](http://code.google.com/p/protobuf/) beats out most other Java serialization libraries, so is a good baseline to compare against:
 
-<table><tr>
-<td>http://kryo.googlecode.com/svn/wiki/benchmarks/images/size-proto.png</td>
-<td>http://kryo.googlecode.com/svn/wiki/benchmarks/images/rtt-proto.png</td>
-</tr></table>
+![protobuf size](http://kryo.googlecode.com/svn/wiki/benchmarks/images/size-proto.png)
+![protobuf rtt](http://kryo.googlecode.com/svn/wiki/benchmarks/images/rtt-proto.png)
 
 The bars labeled "kryo" represent out of the box serialization. The classes are registered with no optimizations.
 
@@ -40,6 +38,5 @@ Protobuf supports limited changing of the `.proto` data structure definition wit
 
 Java's built-in serialization is slow, inefficient, and has many well-known problems (see Effective Java, by Josh Bloch pp. 213).
 
-http://kryo.googlecode.com/svn/wiki/benchmarks/images/size-java.png
-
-http://kryo.googlecode.com/svn/wiki/benchmarks/images/rtt-java.png
+![java size](http://kryo.googlecode.com/svn/wiki/benchmarks/images/size-java.png)
+![java rtt](http://kryo.googlecode.com/svn/wiki/benchmarks/images/rtt-java.png)
