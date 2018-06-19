@@ -1,5 +1,5 @@
 
-## Migration from v4 to v5
+## Migration to v5
 
 Kryo v5 brings many improvements that are incompatible with previous versions. This page highlights some of the most commonly encountered differences. If you come up with information that would be helpful to have here, please don't hesitate to help improve this page.
 
@@ -27,7 +27,7 @@ Using the old method signature results in an ugly error:
 
 ## Migration guide
 
-Any Kryo upgrade is a big event with a lot of potential for breakage. Moving from 2 to 5 or from 4 to 5 is about the same: the newer Kryo version is unlikely to be able to read bytes written with the older version. If going through the pain to update, moving to the latest makes the most sense. Also consider that if an older version is working fine, it may not be worth the pain to update.
+Any Kryo upgrade is a big event with a lot of potential for breakage. Moving from v2 to v5 or from v4 to v5 is about the same: the newer Kryo version is unlikely to be able to read bytes written with the older version. If going through the pain to update, moving to the latest makes the most sense. Also consider that if an older version is working fine, it may not be worth the pain to update.
 
 The best approach is to load the old data somehow, then write it with the newer version. For example, by juggling classloaders the data could be loaded with v2, then written with v5. This is best because it is unreasonable to attempt to modify the old data to make it acceptable for the newer Kryo version.
 
