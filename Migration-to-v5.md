@@ -1,6 +1,4 @@
 
-## Migration to v5
-
 Kryo v5 brings many improvements that are incompatible with previous versions. This page highlights some of the most commonly encountered differences. If you come up with information that would be helpful to have here, please don't hesitate to help improve this page.
 
 ## API changes
