@@ -1,4 +1,4 @@
-Note this documentation is for an old version of Kryo which has been retired to "branches" in git. See the [home page](https://github.com/EsotericSoftware/kryo) for the latest documentation.
+Note this page is for a very old version of Kryo which has been retired to "branches" in git. See the [home page](https://github.com/EsotericSoftware/kryo) for the latest documentation.
 
 Please use the [Kryo discussion group](http://groups.google.com/group/kryo-users) for support.
 
@@ -9,7 +9,6 @@ Kryo is a fast and efficient object graph serialization framework for Java. The 
 Kryo is competitive with other serialization projects. See [benchmarks for kryo version 1.x](Benchmarks for Kryo version 1.x) for charts and more.
 
 If you are planning to use Kryo for network communication, the [KryoNet](http://code.google.com/p/kryonet/) project may prove useful.
-
 
 ## Quickstart
 
@@ -26,7 +25,6 @@ Jumping way ahead to show how the library is used:
 First the classes to serialize are registered, then objects can be written and read. No interfaces, mapping files, or other actions beyond registration are needed to serialize objects.
 
 The rest of this document details how this works and advanced usage of the library.
-
 
 ## Serializers
 
@@ -91,7 +89,6 @@ Additional methods are provided for when the class of the object being written i
        // ...
     }
 
-
 ## Registration
 
 For Kryo to automatically serialize objects, it must know what serializer to use. Classes to be serialized can be registered with the Kryo instance and a Serializer can be specified:
@@ -131,7 +128,6 @@ By default, all primitives (including wrappers) and java.lang.String are registe
     kryo.register(int[].class);
     kryo.register(int[][].class);
 
-
 ## Unregistered classes
 
 If it is known up front what classes need to be serialized, registering the classes is ideal. However, in some cases the classes to serialize are not known until it is time to perform the serialization. Kryo has a setting to handle this case:
@@ -144,7 +140,6 @@ If it is known up front what classes need to be serialized, registering the clas
 When `setRegistrationOptional` is true, registered classes are still written as an integer. However, unregistered classes are written as a String, using the name of the class. This is much less efficient, but can't always be avoided.
 
 The `Kryo.setSerializer` method can be used to set the serializer for an unregistered class. However, this must be called any time before an instance of the class is serialized **or** deserialized. Otherwise, `Kryo.newSerializer` will determine the serializer to use. This method can be overridden if needed. Note that a class can be annotated with DefaultSerializer to customize the serializer returned by `newSerializer`.
-
 
 ## Custom serializers
 
@@ -203,7 +198,6 @@ You may note that java.awt.Color implements Serializable, however Java's built-i
 
 This serializes java.awt.Color using 170 bytes (versus only 4 bytes as shown above).
 
-
 ## Byte arrays and streams
 
 ObjectBuffer is a convenience class that can be used to write objects to and from byte arrays and streams. Often it is desirable to work with these rather than a java.nio.ByteBuffer.
@@ -218,7 +212,6 @@ Internally ObjectBuffer uses its own buffer, so it cannot be shared by multiple 
 
 ObjectBuffer provides [constructors](http://kryo.googlecode.com/svn/api/v1/com/esotericsoftware/kryo/ObjectBuffer.html#ObjectBuffer(com.esotericsoftware.kryo.Kryo,%20int,%20int)) to control the initial and maximum size of the internal buffer. The buffer must be large enough to contain all the bytes for the object graph being serialized or deserialized. The size of the buffer is doubled until it exceeds the maximum size, in which case a SerializationException is thrown.
 
-
 ## Compression
 
 Serialized objects can be compressed or otherwise encoded. The Compressor class wraps a serializer and can modify the bytes after they are serialized and before they are deserialized. The compressor is specified instead of the serializer when the class is registered:
@@ -230,7 +223,6 @@ In this example, the data will be compressed and decompressed with the [deflate 
 Kryo comes with base compressor classes to deal with the serialized data as a byte buffer, byte array, or stream.
 
 Kryo also comes with DeltaCompressor, which caches bytes for objects that were serialized for a specific receiver. Subsequent serialization for the same receiver results only in bytes that describe the delta from the last serialization. This can greatly reduce the number of bytes needed to serialize an object that seldom changes dramatically.
-
 
 ## Context
 

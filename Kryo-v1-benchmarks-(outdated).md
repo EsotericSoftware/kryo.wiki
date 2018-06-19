@@ -1,3 +1,9 @@
+Note this page is for a very old version of Kryo. See the [home page](https://github.com/EsotericSoftware/kryo) for the latest documentation and up to date benchmarks.
+
+Please use the [Kryo discussion group](http://groups.google.com/group/kryo-users) for support.
+
+## Overview
+
 The results below were obtained using the [thrift-protobuf-compare project](http://code.google.com/p/thrift-protobuf-compare/). There you will find the source for the benchmarks used to generate the charts displayed here. The project also has a [benchmarking page](http://code.google.com/p/thrift-protobuf-compare/wiki/Benchmarking) that compares 20+ Java serialization libraries, including Kryo.
 
 Besides the benchmark project linked above, a project called [memcached-session-manager](http://code.google.com/p/memcached-session-manager/) has done some [additional benchmarking](http://code.google.com/p/memcached-session-manager/wiki/SerializationStrategyBenchmark).
@@ -6,8 +12,8 @@ Besides the benchmark project linked above, a project called [memcached-session-
 
 Google's [protobuf project](http://code.google.com/p/protobuf/) beats out most other Java serialization libraries, so is a good baseline to compare against:
 
-![protobuf size](http://kryo.googlecode.com/svn/wiki/benchmarks/images/size-proto.png)
-![protobuf rtt](http://kryo.googlecode.com/svn/wiki/benchmarks/images/rtt-proto.png)
+![protobuf size](https://raw.github.com/wiki/EsotericSoftware/kryo/images/v1/size-proto.png)
+![protobuf rtt](https://raw.github.com/wiki/EsotericSoftware/kryo/images/v1/rtt-proto.png)
 
 The bars labeled "kryo" represent out of the box serialization. The classes are registered with no optimizations.
 
@@ -36,5 +42,5 @@ Protobuf supports limited changing of the `.proto` data structure definition wit
 
 Java's built-in serialization is slow, inefficient, and has many well-known problems (see Effective Java, by Josh Bloch pp. 213).
 
-![java size](http://kryo.googlecode.com/svn/wiki/benchmarks/images/size-java.png)
-![java rtt](http://kryo.googlecode.com/svn/wiki/benchmarks/images/rtt-java.png)
+![java size](https://raw.github.com/wiki/EsotericSoftware/kryo/images/v1/size-java.png)
+![java rtt](https://raw.github.com/wiki/EsotericSoftware/kryo/images/v1/rtt-java.png)
