@@ -21,7 +21,8 @@ Using the old method signature results in an ugly error:
 
 ## Configuration changes
 
-* Registration is now required by default (#398).
+* Registration is now required by default ([#398](https://github.com/EsotericSoftware/kryo/issues/398)).
+* Reference tracking is now disabled by default ([#617](https://github.com/EsotericSoftware/kryo/issues/617)) 
 
 ## Migration guide
 
