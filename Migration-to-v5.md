@@ -3,6 +3,8 @@ Kryo v5 brings many improvements that are incompatible with previous versions. T
 
 ## API changes
 
+### Serialization
+
 Serializer `read` has changed. The old method:
 
 ```
@@ -18,6 +20,12 @@ T read (Kryo kryo, Input input, Class<? extends T> type)
 Using the old method signature results in an ugly error:
 
 > Name clash: The method read(Kryo, Input, Class&lt;T>) of type SomeSerializer has the same erasure as read(Kryo, Input, Class&lt;? extends T>) of type Serializer&lt;T> but does not override it
+
+### Pooling
+
+`KryoPool` has been replaced by the more generic class `Pool`.
+
+See https://github.com/EsotericSoftware/kryo#pooling.
 
 ## Configuration changes
 
