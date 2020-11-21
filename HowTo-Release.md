@@ -1,6 +1,6 @@
 # Prerequisites
 
-A GPG key is required for signing the artifacts. If you do not have a key yet, generate it as described here https://central.sonatype.org/pages/working-with-pgp-signatures.html.
+A GPG key is required for signing the artifacts. See https://central.sonatype.org/pages/working-with-pgp-signatures.html.
 
 # How To Release
 
