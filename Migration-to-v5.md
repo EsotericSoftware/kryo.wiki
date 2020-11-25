@@ -36,7 +36,7 @@ See https://github.com/EsotericSoftware/kryo#pooling.
 
 Any Kryo upgrade is a big event with a lot of potential for breakage. Moving from v2 to v5 or from v4 to v5 is about the same: the newer Kryo version is unlikely to be able to read bytes written with the older version. If going through the pain to update, moving to the latest makes the most sense. Also consider that if an older version is working fine, it may not be worth the pain to update.
 
-The best approach is to load the old data somehow, then write it with the newer version. For example, by juggling classloaders the data could be loaded with v2, then written with v5. This is best because it is unreasonable to attempt to modify the old data to make it acceptable for the newer Kryo version.
+The best approach is to load the old data, then write it with the newer version. For this purpose, Kryo 5 ships with a [separate artifact](https://github.com/EsotericSoftware/kryo#installation) that can be used alongside older versions. This is best because it is unreasonable to attempt to modify the old data to make it acceptable for the newer Kryo version.
 
 The same can be done by moving the old data to an intermediary format. For example, load the data with Kryo v2 and write it to JSON. Update your application to Kryo v5, load the JSON data to objects, then write it with v5. The end result is the same as before, but without using classloaders and with the extra trouble of writing and reading the data to another format. Libraries like [JsonBeans](https://github.com/EsotericSoftware/jsonbeans) can do that automatically, at least for relatively simple object graphs.
 
