@@ -42,7 +42,7 @@ The same can be done by moving the old data to an intermediary format. For examp
 
 If you allow your users to bring v2 data into your latest app which uses a new Kryo, you'll have to keep your classes compatible with the old v2 data. One way around this is to keep a snapshot of the old classes which your application no longer uses, then write code to convert old objects to your newer classes.
 
-## How to use Kryo4 and Kryo 5 together
+## How to use Kryo 4 and Kryo 5 together
 
 ### Step 1: Update dependencies in build.gradle
 
