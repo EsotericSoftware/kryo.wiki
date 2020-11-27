@@ -41,3 +41,59 @@ The best approach is to load the old data, then write it with the newer version.
 The same can be done by moving the old data to an intermediary format. For example, load the data with Kryo v2 and write it to JSON. Update your application to Kryo v5, load the JSON data to objects, then write it with v5. The end result is the same as before, but without using classloaders and with the extra trouble of writing and reading the data to another format. Libraries like [JsonBeans](https://github.com/EsotericSoftware/jsonbeans) can do that automatically, at least for relatively simple object graphs.
 
 If you allow your users to bring v2 data into your latest app which uses a new Kryo, you'll have to keep your classes compatible with the old v2 data. One way around this is to keep a snapshot of the old classes which your application no longer uses, then write code to convert old objects to your newer classes.
+
+## How to use Kryo4 and Kryo 5 together
+
+### Step 1: Update dependencies in build.gradle
+
+#### Option 1: Using Maven
+
+```
+dependencies {
+  api 'com.esotericsoftware:kryo:4.0.2'
+  api 'com.esotericsoftware.kryo:kryo5:5.0.1'
+}
+```
+
+#### Option 2: Using jars
+Extract `kryo-4.0.2.jar` from https://github.com/EsotericSoftware/kryo/releases/tag/kryo-parent-4.0.2 and place to `libs` folder
+Extract `kryo5-5.0.1.jar` from https://github.com/EsotericSoftware/kryo/releases/tag/kryo-parent-5.0.1 and place to `libs` folder
+
+```
+dependencies {
+  api "org.objenesis:objenesis:3.1"
+  api "com.esotericsoftware:minlog:1.3.1"
+  api "com.esotericsoftware:reflectasm:1.11.9"
+  api files("libs/kryo-4.0.2.jar")
+  api files("libs/kryo5-5.0.1.jar")
+}
+```
+
+### Step 2: Separate reading Kryo 4 data and reading/writing Kryo 5 data:
+
+Use for Kryo 4 instances:
+```
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+```
+
+Use for Kryo 5 instances:
+```
+import com.esotericsoftware.kryo.kryo5.Kryo;
+import com.esotericsoftware.kryo.kryo5.io.Input;
+import com.esotericsoftware.kryo.kryo5.io.Output;
+```
+
+General mnemonic on reading is the following:
+```
+if (kryo4Version)
+  return kryo4.readObject(input4, ArrayList.class);
+else
+  return kryo5.readObject(input5, ArrayList.class);
+```
+
+For writing it makes sense to use Kryo 5 only:
+
+```
+kryo5.writeObject(output5, list);
+```
