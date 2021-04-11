@@ -5,9 +5,10 @@ A GPG key is required for signing the artifacts. See https://central.sonatype.or
 # How To Release
 
 1. On latest master perform a mvn release:
-   1. `mvn release:clean`
-   2. `mvn release:prepare`
-   3. `mvn release:perform`
+   1. `mvn clean`
+   2. `mvn release:clean`
+   3. `mvn release:prepare`
+   4. `mvn release:perform`
 2. Publish the release via Sonatype
    1. Login at https://oss.sonatype.org/ with your sonatype username/password
    2. Go to "Staging Repositories" and select the appropriate kryo repository
