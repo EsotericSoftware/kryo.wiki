@@ -7,13 +7,13 @@ Kryo v5 brings many improvements that are incompatible with previous versions. T
 
 Serializer `read` has changed. The old method:
 
-```
+```java
 T read (Kryo kryo, Input input, Class<T> type)
 ```
 
 The new method:
 
-```
+```java
 T read (Kryo kryo, Input input, Class<? extends T> type)
 ```
 
@@ -48,7 +48,7 @@ If you allow your users to bring v2 data into your latest app which uses a new K
 
 #### Option 1: Using Maven
 
-```
+```gradle
 dependencies {
   api 'com.esotericsoftware:kryo:4.0.2'
   api 'com.esotericsoftware.kryo:kryo5:5.0.1'
@@ -59,7 +59,7 @@ dependencies {
 Extract `kryo-4.0.2.jar` from https://github.com/EsotericSoftware/kryo/releases/tag/kryo-parent-4.0.2 and place to `libs` folder
 Extract `kryo5-5.0.1.jar` from https://github.com/EsotericSoftware/kryo/releases/tag/kryo-parent-5.0.1 and place to `libs` folder
 
-```
+```gradle
 dependencies {
   api "org.objenesis:objenesis:3.1"
   api "com.esotericsoftware:minlog:1.3.1"
@@ -72,20 +72,20 @@ dependencies {
 ### Step 2: Separate reading Kryo 4 data and reading/writing Kryo 5 data:
 
 Use for Kryo 4 instances:
-```
+```java
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 ```
 
 Use for Kryo 5 instances:
-```
+```java
 import com.esotericsoftware.kryo.kryo5.Kryo;
 import com.esotericsoftware.kryo.kryo5.io.Input;
 import com.esotericsoftware.kryo.kryo5.io.Output;
 ```
 
 General mnemonic on reading is the following:
-```
+```java
 if (kryo4Version)
   return kryo4.readObject(input4, ArrayList.class);
 else
@@ -94,6 +94,6 @@ else
 
 For writing it makes sense to use Kryo 5 only:
 
-```
+```java
 kryo5.writeObject(output5, list);
 ```
