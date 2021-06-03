@@ -46,7 +46,7 @@ If you allow your users to bring v2 data into your latest app which uses a new K
 
 ### Step 1: Update dependencies in build.gradle
 
-#### Option 1: Using Maven
+#### Option 1: Using Gradle
 
 ```gradle
 dependencies {
