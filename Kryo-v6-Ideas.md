@@ -27,3 +27,7 @@ See https://github.com/EsotericSoftware/kryo/pull/879
 ### Disable unsafe by default
 
 Unsafe should be disabled by default and users should opt-in to use it.
+
+### Cleanup
+
+- Delete `CuckooObjectMap`
