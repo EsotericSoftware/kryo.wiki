@@ -1,3 +1,7 @@
+### Compatibility
+
+Kryo 6 should be serialization compatible with Kryo 5.
+
 ### JDK 17 Baseline
 
 We should move to JDK17 to be able to integrate records into `FieldSerializer`.
