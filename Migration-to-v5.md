@@ -21,6 +21,13 @@ Using the old method signature results in an ugly error:
 
 > Name clash: The method read(Kryo, Input, Class&lt;T>) of type SomeSerializer has the same erasure as read(Kryo, Input, Class&lt;? extends T>) of type Serializer&lt;T> but does not override it
 
+A thypical fix for this error is to change the method signature from:
+```java
+public MyClass read(Kryo kryo, Input input, Class<MyClass> type
+```
+to:
+public MyClass read(Kryo kryo, Input input, Class<? extends MyClass> type
+
 ### Pooling
 
 `KryoPool` has been replaced by the more generic class `Pool`.
