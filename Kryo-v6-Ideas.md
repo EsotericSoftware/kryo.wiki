@@ -28,6 +28,10 @@ See https://github.com/EsotericSoftware/kryo/pull/879
 
 Unsafe should be disabled by default and users should opt-in to use it.
 
+### Migrate away from terminally deprecated Unsafe methods
+
+See https://github.com/EsotericSoftware/kryo/issues/1246
+
 ### Cleanup
 
 - Delete `CuckooObjectMap`
