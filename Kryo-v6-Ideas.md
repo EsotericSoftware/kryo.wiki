@@ -32,6 +32,10 @@ Unsafe should be disabled by default and users should opt-in to use it.
 
 See https://github.com/EsotericSoftware/kryo/issues/1246
 
+### Provide built-in serializers for unmodifiable and synchronized collections
+
+See https://github.com/EsotericSoftware/kryo/pull/1154
+
 ### Cleanup
 
 - Delete `CuckooObjectMap`
