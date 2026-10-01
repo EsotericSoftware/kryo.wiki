@@ -44,3 +44,4 @@ See https://github.com/EsotericSoftware/kryo/pull/1154
 
 - `setFieldsAsAccessible(false)` serializes no fields, because `CachedFields` checks `Field.isAccessible()`. It should serialize public fields of public classes. Changes the serialized format for users of this setting.
 - `@Bind` always sets `canBeNull`, so it overrides `@NotNull` on the same field. Changes the serialized format of fields with both annotations.
+- Allow `null` in `JdkImmutableListSerializer` (https://github.com/EsotericSoftware/kryo/issues/1239)
