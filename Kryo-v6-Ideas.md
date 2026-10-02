@@ -2,11 +2,13 @@
 
 Kryo 6 should be serialization compatible with Kryo 5.
 
-### JDK 17 Baseline
+### ✅ JDK 17 Baseline
 
 We should move to JDK17 to be able to integrate records into `FieldSerializer`.
 
 See https://github.com/EsotericSoftware/kryo/commit/20cc80579062e3f6dfe1e9e16eb7851a325e50b5
+
+Done on the `kryo-6` branch, see https://github.com/EsotericSoftware/kryo/pull/1313, https://github.com/EsotericSoftware/kryo/pull/1314 and https://github.com/EsotericSoftware/kryo/pull/1315
 
 ### FieldSerializer for records
 
@@ -34,13 +36,13 @@ Unsafe should be disabled by default and users should opt-in to use it.
 
 See https://github.com/EsotericSoftware/kryo/issues/1246
 
-### Provide built-in serializers for unmodifiable and synchronized collections
+### ✅ Provide built-in serializers for unmodifiable and synchronized collections
 
 See https://github.com/EsotericSoftware/kryo/pull/1154
 
 ### Cleanup
 
-- Delete `CuckooObjectMap`
+- [x] Delete `CuckooObjectMap` (https://github.com/EsotericSoftware/kryo/pull/1319)
 
 ### Misc
 
