@@ -16,7 +16,7 @@ We should move record serialization from `RecordSerializer` into `FieldSerialize
 
 See https://github.com/EsotericSoftware/kryo/pull/931
 
-### Enable additional JDK serializers
+### ✅ Enable additional JDK serializers
 
 We should enable all additional safe serializers.
 
