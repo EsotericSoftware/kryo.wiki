@@ -6,6 +6,8 @@ Kryo 6 should be serialization compatible with Kryo 5.
 
 We should move to JDK17 to be able to integrate records into `FieldSerializer`.
 
+See https://github.com/EsotericSoftware/kryo/commit/20cc80579062e3f6dfe1e9e16eb7851a325e50b5
+
 ### FieldSerializer for records
 
 We should move record serialization from `RecordSerializer` into `FieldSerializer`.
