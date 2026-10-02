@@ -22,11 +22,17 @@ We should enable all additional safe serializers.
 
 See https://github.com/EsotericSoftware/kryo/pull/1318
 
-### Disable advanced generics optimization
+### ~~Disable advanced generics optimization~~
 
-We should switch to a less aggressive version of generics optimization by default.
+~~We should switch to a less aggressive version of generics optimization by default.~~
 
-See https://github.com/EsotericSoftware/kryo/pull/879
+Superseded by "Fix generics" below: the bugs that motivated a less aggressive generics strategy are caused by how type variables are resolved, not by the optimization itself. https://github.com/EsotericSoftware/kryo/pull/879 was closed.
+
+### Fix generics
+
+`DefaultGenerics` assigned the type arguments of the declared type (eg the type of a field) by position to the type parameters of the class of the value. This is only correct if both have the same type parameters in the same order, and otherwise fails with a `ClassCastException`. The guard in `pushTypeVariables` only hid the cases where the number of type arguments differed. Map the type arguments through the super classes and interfaces of the class instead, and remove the guard.
+
+See https://github.com/EsotericSoftware/kryo/pull/1329
 
 ### Disable unsafe by default
 
@@ -50,4 +56,4 @@ See https://github.com/EsotericSoftware/kryo/pull/1154
 - `@Bind` always sets `canBeNull`, so it overrides `@NotNull` on the same field. Changes the serialized format of fields with both annotations.
 - Allow `null` in `JdkImmutableListSerializer` (https://github.com/EsotericSoftware/kryo/issues/1239)
 - Fix remaining warnings about Unsafe operations
-- Analyse generics optimization quirks and workarounds
+- Analyse generics optimization quirks and workarounds (see "Fix generics" above)
