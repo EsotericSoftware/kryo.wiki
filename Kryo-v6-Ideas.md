@@ -48,3 +48,4 @@ See https://github.com/EsotericSoftware/kryo/pull/1154
 - `@Bind` always sets `canBeNull`, so it overrides `@NotNull` on the same field. Changes the serialized format of fields with both annotations.
 - Allow `null` in `JdkImmutableListSerializer` (https://github.com/EsotericSoftware/kryo/issues/1239)
 - Fix remaining warnings about Unsafe operations
+- Analyse generics optimization quirks and workarounds
