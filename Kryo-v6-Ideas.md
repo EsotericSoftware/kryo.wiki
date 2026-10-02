@@ -10,7 +10,7 @@ See https://github.com/EsotericSoftware/kryo/commit/20cc80579062e3f6dfe1e9e16eb7
 
 Done on the `kryo-6` branch, see https://github.com/EsotericSoftware/kryo/pull/1313, https://github.com/EsotericSoftware/kryo/pull/1314 and https://github.com/EsotericSoftware/kryo/pull/1315
 
-### FieldSerializer for records
+### ✅ FieldSerializer for records
 
 We should move record serialization from `RecordSerializer` into `FieldSerializer`.
 
