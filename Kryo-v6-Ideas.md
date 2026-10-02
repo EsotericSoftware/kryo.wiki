@@ -18,7 +18,7 @@ See https://github.com/EsotericSoftware/kryo/pull/931
 
 We should enable all additional safe serializers.
 
-See https://github.com/EsotericSoftware/kryo/pull/930
+See https://github.com/EsotericSoftware/kryo/pull/1318
 
 ### Disable advanced generics optimization
 
