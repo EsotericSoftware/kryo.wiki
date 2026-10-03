@@ -46,12 +46,9 @@ See https://github.com/EsotericSoftware/kryo/issues/1246
 
 See https://github.com/EsotericSoftware/kryo/pull/1154
 
-### Cleanup
-
-- [x] Delete `CuckooObjectMap` (https://github.com/EsotericSoftware/kryo/pull/1319)
-
 ### Misc
 
+- [x] Delete `CuckooObjectMap` (https://github.com/EsotericSoftware/kryo/pull/1319)
 - [x] `setFieldsAsAccessible(false)` serializes no fields, because `CachedFields` checks `Field.isAccessible()`. It should serialize public fields of public classes. Changes the serialized format for users of this setting. (https://github.com/EsotericSoftware/kryo/pull/1330)
 - [x] `@Bind` always sets `canBeNull`, so it overrides `@NotNull` on the same field. Changes the serialized format of fields with both annotations. (https://github.com/EsotericSoftware/kryo/pull/1331)
 - [x] Allow `null` in `JdkImmutableListSerializer` (https://github.com/EsotericSoftware/kryo/issues/1239). Opt-in in Kryo 5.7.1 (https://github.com/EsotericSoftware/kryo/pull/1332), default in Kryo 6 (https://github.com/EsotericSoftware/kryo/pull/1333)
