@@ -34,13 +34,29 @@ Superseded by "Fix generics" below: the bugs that motivated a less aggressive ge
 
 See https://github.com/EsotericSoftware/kryo/pull/1329
 
-### Disable unsafe by default
+### ✅ Disable unsafe by default
 
 Unsafe should be disabled by default and users should opt-in to use it.
 
-### Migrate away from terminally deprecated Unsafe methods
+Done: FieldSerializer uses Unsafe only where Java doesn't warn about it (before Java 24 or with `--sun-misc-unsafe-memory-access=allow`), reflection on Android, and VarHandles otherwise. `FieldSerializerConfig.setFieldAccess` selects it explicitly. See https://github.com/EsotericSoftware/kryo/pull/1339
+
+### ✅ Migrate away from terminally deprecated Unsafe methods
 
 See https://github.com/EsotericSoftware/kryo/issues/1246
+
+Done for the default configuration: no Unsafe warnings on any Java version. The serializers for unmodifiable and synchronized collections use method handles if `java.util` is open to Kryo (https://github.com/EsotericSoftware/kryo/pull/1341). Final fields are set with reflection, which Java 26+ warns about; Kryo explains how to allow it (https://github.com/EsotericSoftware/kryo/pull/1340). Unsafe buffers and the `UNSAFE` field access remain as opt-ins.
+
+### Support GraalVM native image
+
+Kryo should work in GraalVM native images without metadata for Kryo itself. Users only register their own serialized classes, eg with the tracing agent.
+
+- [x] Don't use ReflectASM in native images (https://github.com/EsotericSoftware/kryo/pull/1337)
+- [ ] Create the default serializers without reflection
+- [ ] Remove the obsolete checks for classes that are always available on Java 17
+- [ ] Document native image usage in the README
+- [ ] Build and run a native image reproducer in CI
+
+See https://github.com/EsotericSoftware/kryo/issues/936
 
 ### ✅ Provide built-in serializers for unmodifiable and synchronized collections
 
