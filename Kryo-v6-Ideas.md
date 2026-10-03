@@ -46,17 +46,21 @@ See https://github.com/EsotericSoftware/kryo/issues/1246
 
 Done for the default configuration: no Unsafe warnings on any Java version. The serializers for unmodifiable and synchronized collections use method handles if `java.util` is open to Kryo (https://github.com/EsotericSoftware/kryo/pull/1341). Final fields are set with reflection, which Java 26+ warns about; Kryo explains how to allow it (https://github.com/EsotericSoftware/kryo/pull/1340). Unsafe buffers and the `UNSAFE` field access remain as opt-ins.
 
-### Support GraalVM native image
+### ✅ Support GraalVM native image
 
 Kryo should work in GraalVM native images without metadata for Kryo itself. Users only register their own serialized classes, eg with the tracing agent.
 
 - [x] Don't use ReflectASM in native images (https://github.com/EsotericSoftware/kryo/pull/1337)
-- [ ] Create the default serializers without reflection
-- [ ] Remove the obsolete checks for classes that are always available on Java 17
-- [ ] Document native image usage in the README
-- [ ] Build and run a native image reproducer in CI
+- [x] Create the default serializers without reflection (https://github.com/EsotericSoftware/kryo/pull/1342)
+- [x] Remove the obsolete checks for classes that are always available on Java 17 (https://github.com/EsotericSoftware/kryo/pull/1342)
+- [x] Document native image usage in the README (https://github.com/EsotericSoftware/kryo/pull/1342)
+- [x] Build and run a native image reproducer in CI (https://github.com/EsotericSoftware/kryo/pull/1342)
 
 See https://github.com/EsotericSoftware/kryo/issues/936
+
+### ✅ Support Android
+
+Kryo 6 supports Android from API level 26 (Android 8.0), see the README section "Android". APIs that are only available on newer Android versions are guarded (https://github.com/EsotericSoftware/kryo/pull/1338), and fields are accessed with reflection on Android (https://github.com/EsotericSoftware/kryo/pull/1339). Verified once on an Android 16 emulator, there is no Android CI yet.
 
 ### ✅ Provide built-in serializers for unmodifiable and synchronized collections
 
