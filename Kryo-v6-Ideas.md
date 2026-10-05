@@ -82,6 +82,7 @@ See https://github.com/EsotericSoftware/kryo/issues/1247 and https://github.com/
 - [x] CompatibleFieldSerializer writes its field names as cached bytes and compares them when reading (https://github.com/EsotericSoftware/kryo/pull/1384)
 - [x] Hidden classes for VarHandle field access (https://github.com/EsotericSoftware/kryo/pull/1393)
 - [x] All field access types write the same data for String fields (https://github.com/EsotericSoftware/kryo/pull/1396)
+- [x] MapSerializer writes keys and values without a null marker if the map contains no null key or value (https://github.com/EsotericSoftware/kryo/pull/1399)
 - [x] `ObjectGraphBenchmark` for an object graph of many classes (https://github.com/EsotericSoftware/kryo/pull/1398). Preliminary results: https://github.com/EsotericSoftware/kryo/pull/1321#issuecomment-5997083547
 
 ### Final fields if Java denies setting them with reflection
