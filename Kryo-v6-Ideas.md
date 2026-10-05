@@ -2,6 +2,8 @@
 
 Kryo 6 should be serialization compatible with Kryo 5.
 
+Kryo 6 reads data written by Kryo 5 with `Kryo5Compatibility.configure(kryo)`, which restores the Kryo 5 format where the default format changed. See [MIGRATION.md](https://github.com/EsotericSoftware/kryo/blob/kryo-6/MIGRATION.md).
+
 ### ✅ JDK 17 Baseline
 
 We should move to JDK17 to be able to integrate records into `FieldSerializer`.
@@ -38,7 +40,9 @@ See https://github.com/EsotericSoftware/kryo/pull/1329
 
 Unsafe should be disabled by default and users should opt-in to use it.
 
-Done: FieldSerializer uses Unsafe only where Java doesn't warn about it (before Java 24 or with `--sun-misc-unsafe-memory-access=allow`), reflection on Android, and VarHandles otherwise. `FieldSerializerConfig.setFieldAccess` selects it explicitly. See https://github.com/EsotericSoftware/kryo/pull/1339
+Done: FieldSerializer uses Unsafe only where Java doesn't warn about it (before Java 24 or with `--sun-misc-unsafe-memory-access=allow`), reflection on Android, and VarHandles otherwise. `FieldSerializerConfig.setFieldAccess` or the system property `kryo.fieldAccess` selects it explicitly. See https://github.com/EsotericSoftware/kryo/pull/1339 and https://github.com/EsotericSoftware/kryo/pull/1397
+
+VarHandle field access uses a hidden class per field, so the VarHandle is a constant for the JIT compiler. On an object graph of 78 classes this is 10% slower than Unsafe, and faster than Kryo 5 with Unsafe. See https://github.com/EsotericSoftware/kryo/pull/1393
 
 ### ✅ Migrate away from terminally deprecated Unsafe methods
 
@@ -66,9 +70,31 @@ Kryo 6 supports Android from API level 26 (Android 8.0), see the README section 
 
 See https://github.com/EsotericSoftware/kryo/pull/1154
 
+### ✅ Chunked encoding that doesn't lose data in skipped fields
+
+With chunked encoding, skipping a field lost the class names, field names and references first written in it, so the rest of the data could not be read. Fields are now written with their length, and the class names and field names first written in an object before it. The new format is also smaller and faster.
+
+See https://github.com/EsotericSoftware/kryo/issues/1247 and https://github.com/EsotericSoftware/kryo/pull/1382
+
+### ✅ Performance
+
+- [x] Strings are written without references by default (https://github.com/EsotericSoftware/kryo/pull/1387)
+- [x] CompatibleFieldSerializer writes its field names as cached bytes and compares them when reading (https://github.com/EsotericSoftware/kryo/pull/1384)
+- [x] Hidden classes for VarHandle field access (https://github.com/EsotericSoftware/kryo/pull/1393)
+- [x] All field access types write the same data for String fields (https://github.com/EsotericSoftware/kryo/pull/1396)
+- [x] `ObjectGraphBenchmark` for an object graph of many classes (https://github.com/EsotericSoftware/kryo/pull/1398). Preliminary results: https://github.com/EsotericSoftware/kryo/pull/1321#issuecomment-5997083547
+
+### Final fields if Java denies setting them with reflection
+
+Java will deny setting final fields with reflection by default (JEP 500). Set the final fields of serializable classes with the method handles that Java provides for deserialization.
+
+See https://github.com/EsotericSoftware/kryo/pull/1383
+
 ### Misc
 
 - [x] Delete `CuckooObjectMap` (https://github.com/EsotericSoftware/kryo/pull/1319)
 - [x] `setFieldsAsAccessible(false)` serializes no fields, because `CachedFields` checks `Field.isAccessible()`. It should serialize public fields of public classes. Changes the serialized format for users of this setting. (https://github.com/EsotericSoftware/kryo/pull/1330)
 - [x] `@Bind` always sets `canBeNull`, so it overrides `@NotNull` on the same field. Changes the serialized format of fields with both annotations. (https://github.com/EsotericSoftware/kryo/pull/1331)
 - [x] Allow `null` in `JdkImmutableListSerializer` (https://github.com/EsotericSoftware/kryo/issues/1239). Opt-in in Kryo 5.7.1 (https://github.com/EsotericSoftware/kryo/pull/1332), default in Kryo 6 (https://github.com/EsotericSoftware/kryo/pull/1333)
+- [x] Fields can be removed in `FieldSerializer.initializeCachedFields`, also with CompatibleFieldSerializer, TaggedFieldSerializer and VersionFieldSerializer (https://github.com/EsotericSoftware/kryo/pull/1395)
+- [x] Test reflection field access and VarHandles without hidden classes in CI (https://github.com/EsotericSoftware/kryo/pull/1397)
