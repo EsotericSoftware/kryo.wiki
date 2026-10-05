@@ -85,11 +85,11 @@ See https://github.com/EsotericSoftware/kryo/issues/1247 and https://github.com/
 - [x] MapSerializer writes keys and values without a null marker if the map contains no null key or value (https://github.com/EsotericSoftware/kryo/pull/1399)
 - [x] `ObjectGraphBenchmark` for an object graph of many classes (https://github.com/EsotericSoftware/kryo/pull/1398). Preliminary results: https://github.com/EsotericSoftware/kryo/pull/1321#issuecomment-5997083547
 
-### Final fields if Java denies setting them with reflection
+### ✅ Final fields if Java denies setting them with reflection
 
 Java will deny setting final fields with reflection by default (JEP 500). Set the final fields of serializable classes with the method handles that Java provides for deserialization.
 
-See https://github.com/EsotericSoftware/kryo/pull/1383
+Done: if setting final fields with reflection is denied, FieldSerializer sets the final fields of serializable classes with these method handles on Java 24+ (https://github.com/EsotericSoftware/kryo/pull/1383).
 
 ### Misc
 
