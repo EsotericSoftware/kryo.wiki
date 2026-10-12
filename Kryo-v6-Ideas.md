@@ -2,7 +2,9 @@
 
 Kryo 6 should be serialization compatible with Kryo 5.
 
-Kryo 6 reads data written by Kryo 5 with `Kryo5Compatibility.configure(kryo)`, which restores the Kryo 5 format where the default format changed. See [MIGRATION.md](https://github.com/EsotericSoftware/kryo/blob/kryo-6/MIGRATION.md).
+Kryo 6 reads data written by Kryo 5 with the Kryo 5 format, `kryo.setFormat(Format.KRYO5)` before registering classes, which makes Kryo's serializers and reference resolvers write and read the Kryo 5 format where the default format changed (https://github.com/EsotericSoftware/kryo/pull/1477, https://github.com/EsotericSoftware/kryo/pull/1478; replaces `Kryo5Compatibility`). See [MIGRATION.md](https://github.com/EsotericSoftware/kryo/blob/kryo-6/MIGRATION.md).
+
+- [x] The Kryo 5 format is tested against the released Kryo 5.7.1, a test dependency, in both directions: Kryo 6 reads what Kryo 5 writes, Kryo 5 reads what Kryo 6 writes with the Kryo 5 format, and both write the same bytes (https://github.com/EsotericSoftware/kryo/pull/1479)
 
 ### ✅ JDK 17 Baseline
 
@@ -65,6 +67,7 @@ See https://github.com/EsotericSoftware/kryo/issues/936
 ### ✅ Support Android
 
 Kryo 6 supports Android from API level 26 (Android 8.0), see the README section "Android". APIs that are only available on newer Android versions are guarded (https://github.com/EsotericSoftware/kryo/pull/1338), and fields are accessed with reflection on Android (https://github.com/EsotericSoftware/kryo/pull/1339). Verified once on an Android 16 emulator, there is no Android CI yet.
+- [x] The API level 26 is checked by the build and the tests run on emulators with API levels 26 and 33 on CI; the immutable collections keep their registration IDs on Android; wrapped collections, charsets and time zones are serialized portably, verified by a compatibility test between the JVM and Android (https://github.com/EsotericSoftware/kryo/pull/1454, https://github.com/EsotericSoftware/kryo/pull/1455, https://github.com/EsotericSoftware/kryo/pull/1456, https://github.com/EsotericSoftware/kryo/pull/1462)
 
 ### ✅ Provide built-in serializers for unmodifiable and synchronized collections
 
@@ -89,6 +92,7 @@ See https://github.com/EsotericSoftware/kryo/issues/1247 and https://github.com/
 - [x] Opt-in code generation: FieldSerializer and its subclasses generate a hidden class per serialized class that writes, reads and copies the fields with straight-line code, and constructs records, 1.8 to 2.8 times faster than the loop over the cached fields and the same bytes (https://github.com/EsotericSoftware/kryo/pull/1412). On Java 17 to 23 with ASM, an optional dependency (https://github.com/EsotericSoftware/kryo/pull/1443), generated when a serializer is first used (https://github.com/EsotericSoftware/kryo/pull/1446), also for copying (https://github.com/EsotericSoftware/kryo/pull/1448) and for records (https://github.com/EsotericSoftware/kryo/pull/1449). Kryo 5 vs 6: https://github.com/EsotericSoftware/kryo/blob/kryo-6/benchmarks/charts/kryo5VsKryo6.svg, records: https://github.com/EsotericSoftware/kryo/blob/kryo-6/benchmarks/charts/records.svg
 - [x] All field access types write the same bytes, verified by a test (https://github.com/EsotericSoftware/kryo/pull/1440)
 - [x] The final field setter is resolved when a field is first set, so the warning of Java 26+ is not shown for writing (https://github.com/EsotericSoftware/kryo/pull/1441)
+- [x] MapSerializer scans the entries once instead of up to three times; `Map.of` and `Set.of` are read into sized maps and sets; `ByteBufferSerializer` writes and reads heap buffers without a temporary array; CompatibleFieldSerializer and TaggedFieldSerializer write the class of a field value without boxing or reflection (https://github.com/EsotericSoftware/kryo/pull/1469, https://github.com/EsotericSoftware/kryo/pull/1470, https://github.com/EsotericSoftware/kryo/pull/1471, https://github.com/EsotericSoftware/kryo/pull/1472)
 
 ### ✅ No required dependencies
 
@@ -115,3 +119,8 @@ Done: if setting final fields with reflection is denied, FieldSerializer sets th
 - [x] Subclasses of the atomic types with fields use the default serializer (https://github.com/EsotericSoftware/kryo/pull/1436)
 - [x] All files have LF line endings, enforced by `.gitattributes` and the formatter check
 - [x] `setOptimizeGenerics` of CompatibleFieldSerializerConfig and TaggedFieldSerializerConfig is deprecated, it saves almost nothing and is only needed to read Kryo 5 data (https://github.com/EsotericSoftware/kryo/pull/1406)
+- [x] References resolve to the object a serializer returns, eg an immutable collection (https://github.com/EsotericSoftware/kryo/pull/1475)
+- [x] Generics: an inner class of a generic class as a type argument, and nested objects of the same generic class no longer take the type variables of the enclosing object (https://github.com/EsotericSoftware/kryo/pull/1457, https://github.com/EsotericSoftware/kryo/pull/1473)
+- [x] `Class` values of enum constants with bodies, enum sets, charsets and time zones are read as the base class; default serializer for the map entries of `Map.entry`, `AbstractMap.SimpleEntry` and `SimpleImmutableEntry` (https://github.com/EsotericSoftware/kryo/pull/1464, https://github.com/EsotericSoftware/kryo/pull/1463)
+- [x] Review of all changes of kryo-6 against master: 12 fix PRs, cleanup and documentation fixes (https://github.com/EsotericSoftware/kryo/pull/1457 to https://github.com/EsotericSoftware/kryo/pull/1468, https://github.com/EsotericSoftware/kryo/pull/1476)
+
