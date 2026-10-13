@@ -3,12 +3,7 @@ Open items found in the reviews of kryo-6 and postponed, or still open, checked 
 **Fixes without a format change**
 
 - [ ] Static `ClassValue` caches whose values reference Kryo classes (`CachedFields.SharedCaches.genericTypes`, `CodeGeneration.constructors`, `FinalFieldSetter.classFieldsCache`, `ClosureSerializer.closureClasses`, `RecordSerializer`) pin Kryo's class loader when Kryo lives in a child loader of the serialized classes. Fix idea: route types from a foreign loader to a `WeakHashMap`.
-- [ ] `DefaultClassResolver.readName` checks the default serializer types before `Class.forName`, so a user class named like a JDK class with a default serializer is resolved as the JDK class, ignoring the Kryo class loader.
-- [ ] Collection and map sizes aren't validated: a negative size throws an `IllegalArgumentException` from the constructor instead of a `KryoException`. Arrays are covered (https://github.com/EsotericSoftware/kryo/pull/1494). Open PR: https://github.com/EsotericSoftware/kryo/pull/1504.
 - [ ] An application subclass of `TimeZone` without its own default serializer is read back as `TimeZone.getTimeZone(id)`, a different class.
-- [ ] `ByteBufferOutput.setBuffer(byte[], int, int)` copies the right bytes but allocates `bytes.length`, sets the limit to `bytes.length` and the position to 0, so offset and count are ignored for the layout. https://github.com/EsotericSoftware/kryo/pull/1489 fixed only the `ByteBufferInput` constructor. Open PR: https://github.com/EsotericSoftware/kryo/pull/1505.
-- [ ] `CollectionSerializer.read`: the branch for elements that are all null calls `popGenericType` inside the `try` and the `finally` pops again. Redundant, not a bug: the second pop finds the entry of a lower depth and does nothing. Open PR: https://github.com/EsotericSoftware/kryo/pull/1507.
-- [ ] `Util.isAssignableTo(void.class, X)` throws a `NullPointerException` instead of "Read type is incompatible", because the primitive wrapper map has no entry for `void`. Replacing the map with `getWrapperClass` fixes it. Open PR: https://github.com/EsotericSoftware/kryo/pull/1506.
 - [ ] `CalendarSerializer` creates the written `Calendar` class (`Calendar.Builder` for the buddhist and japanese calendars) and `TimeZoneSerializer` throws on write for an unknown ID instead of writing GMT. Branch `calendar-timezone`, undecided because the second is a behavior change.
 
 **Format changes** (gated with `Format.KRYO5`, golden file lengths and a MIGRATION entry)
