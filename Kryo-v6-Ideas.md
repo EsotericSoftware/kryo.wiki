@@ -124,3 +124,4 @@ Done: if setting final fields with reflection is denied, FieldSerializer sets th
 - [x] `Class` values of enum constants with bodies, enum sets, charsets and time zones are read as the base class; default serializer for the map entries of `Map.entry`, `AbstractMap.SimpleEntry` and `SimpleImmutableEntry` (https://github.com/EsotericSoftware/kryo/pull/1464, https://github.com/EsotericSoftware/kryo/pull/1463)
 - [x] Review of all changes of kryo-6 against master: 12 fix PRs, cleanup and documentation fixes (https://github.com/EsotericSoftware/kryo/pull/1457 to https://github.com/EsotericSoftware/kryo/pull/1468, https://github.com/EsotericSoftware/kryo/pull/1476)
 
+Open items found in the reviews of kryo-6 are in [Kryo v6 Follow-ups](Kryo-v6-Follow-ups).
