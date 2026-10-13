@@ -34,7 +34,6 @@ Open items found in the reviews of kryo-6 and postponed, or still open, checked 
 
 - [ ] The README links to a `kryo-5` branch that doesn't exist yet. Cut it from the last 5.x tag at the release.
 - [ ] `MapSerializer.setWriteSameClassOnce` was removed on kryo-6 (https://github.com/EsotericSoftware/kryo/pull/1477) without a MIGRATION entry. It exists on master, so 5.8.0 may release it before Kryo 6 removes it.
-- [ ] `benchmarks/lib` holds stale JMH 1.21 jars. Either delete it or keep the "Without Maven" instructions in the benchmarks README that use them. The `KryoBenchmarks` Javadoc run instructions are stale and the hg.openjdk link is dead.
 - [ ] OSS-Fuzz builds master with `-Djavac.src.version=15`. It needs JDK 25 and a plain `mvn -pl main package` when kryo-6 becomes master, optionally a fuzzer for the chunked encoding of CompatibleFieldSerializer.
 - [ ] `main-versioned` runs the whole suite a second time. Skip the tests there and smoke test the shaded jar instead.
 - [ ] A CI run without Objenesis and ASM on the classpath (holder classes in the tests, surefire `classpathDependencyExcludes`).
