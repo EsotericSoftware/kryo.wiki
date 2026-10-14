@@ -127,5 +127,6 @@ Done: if setting final fields with reflection is denied, FieldSerializer sets th
 - [x] `ByteBufferOutput.setBuffer(byte[], int, int)` allocates `count` bytes instead of the whole array (https://github.com/EsotericSoftware/kryo/pull/1505)
 - [x] `Util.isAssignableTo(void.class, X)` returns false instead of throwing a `NullPointerException`, so corrupt data with a registered `void.class` gets "Read type is incompatible" (https://github.com/EsotericSoftware/kryo/pull/1506)
 - [x] Redundant `popGenericType` in `CollectionSerializer.read` removed (https://github.com/EsotericSoftware/kryo/pull/1507)
+- [x] CI also runs the tests without the optional dependencies Objenesis and ASM, on JDK 17 (https://github.com/EsotericSoftware/kryo/pull/1512)
 
 Open items found in the reviews of kryo-6 are in [Kryo v6 Follow-ups](Kryo-v6-Follow-ups).
