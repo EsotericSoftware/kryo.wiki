@@ -21,10 +21,6 @@ Open items found in the reviews of kryo-6 and postponed, or still open, checked 
 - [ ] Code generation: batching the sets of final fields when reflection is denied (~2x).
 - [ ] Shared `CachedFields` across Kryo instances, stage 2 of the shared metadata. The shared `Field` objects are the big win already.
 
-**Cleanup**
-
-- [ ] `ByteBufferOutput` and `ByteBufferInput`: the `(Buffer)` cast helpers at 22 call sites and the overrides that are identical to the superclass (~80 lines less).
-
 **API and features**
 
 - [ ] A code generation switch on Kryo, like `kryo.setReferences`, instead of a `FieldSerializerFactory` with a config just to turn it on. Decide before the release.
