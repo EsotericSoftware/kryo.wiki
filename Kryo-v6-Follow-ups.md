@@ -2,7 +2,6 @@ Open items found in the reviews of kryo-6 and postponed, or still open, checked 
 
 **Fixes without a format change**
 
-- [ ] Static `ClassValue` caches whose values reference Kryo classes (`CachedFields.SharedCaches.genericTypes`, `CodeGeneration.constructors`, `FinalFieldSetter.classFieldsCache`, `ClosureSerializer.closureClasses`, `RecordSerializer`) pin Kryo's class loader when Kryo lives in a child loader of the serialized classes. Fix idea: route types from a foreign loader to a `WeakHashMap`.
 - [ ] An application subclass of `TimeZone` without its own default serializer is read back as `TimeZone.getTimeZone(id)`, a different class.
 - [ ] `CalendarSerializer` creates the written `Calendar` class (`Calendar.Builder` for the buddhist and japanese calendars) and `TimeZoneSerializer` throws on write for an unknown ID instead of writing GMT. Branch `calendar-timezone`, undecided because the second is a behavior change.
 
