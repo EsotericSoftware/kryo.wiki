@@ -93,6 +93,7 @@ See https://github.com/EsotericSoftware/kryo/issues/1247 and https://github.com/
 - [x] All field access types write the same bytes, verified by a test (https://github.com/EsotericSoftware/kryo/pull/1440)
 - [x] The final field setter is resolved when a field is first set, so the warning of Java 26+ is not shown for writing (https://github.com/EsotericSoftware/kryo/pull/1441)
 - [x] MapSerializer scans the entries once instead of up to three times; `Map.of` and `Set.of` are read into sized maps and sets; `ByteBufferSerializer` writes and reads heap buffers without a temporary array; CompatibleFieldSerializer and TaggedFieldSerializer write the class of a field value without boxing or reflection (https://github.com/EsotericSoftware/kryo/pull/1469, https://github.com/EsotericSoftware/kryo/pull/1470, https://github.com/EsotericSoftware/kryo/pull/1471, https://github.com/EsotericSoftware/kryo/pull/1472)
+- [x] The method handles of VarHandle fields are shared by all serializers and Kryo instances: an additional Kryo instance takes 78% less memory and half the time to set up for `ObjectGraphBenchmark`, 81% less memory and 5x less time for 1,000 classes (https://github.com/EsotericSoftware/kryo/pull/1513)
 
 ### ✅ No required dependencies
 

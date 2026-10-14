@@ -16,7 +16,6 @@ Open items found in the reviews of kryo-6 and postponed, or still open, checked 
 **Performance**
 
 - [ ] `ChunkedEncoding.get` looks the encoding up in the context, a Kryo field would be +1 to 2% for chunked encoding but is an API change.
-- [ ] Creating a `VarHandleField` takes 7.5x the memory and 4 to 15x the time of an Unsafe field per serializer. Cache the getter, setter and copier per `Field` in `SharedCaches` (~30 to 40 lines).
 - [ ] Code generation: create the object in the generated code with a constant constructor method handle, then call `kryo.reference` and read the fields in the same generated method. A prototype without the checks measured +6.8% (`ObjectGraphBenchmark.field`, references on) and +8.4% (references off). It may only be used when Kryo would call the zero argument constructor anyway: `create` not overridden, the default instantiator strategy and no instantiator set on the registration, also if one is set later. Branch `codegen-new-ceiling`, not pushed.
 - [ ] Code generation: batching the sets of final fields when reflection is denied (~2x).
 - [ ] Shared `CachedFields` across Kryo instances, stage 2 of the shared metadata. The shared `Field` objects are the big win already.
