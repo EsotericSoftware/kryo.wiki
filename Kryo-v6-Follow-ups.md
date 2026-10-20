@@ -26,7 +26,7 @@ Open items found in the reviews of kryo-6 and postponed, or still open, checked 
 **Build, CI and release**
 
 - [ ] The README links to a `kryo-5` branch that doesn't exist yet. Cut it from the last 5.x tag at the release.
-- [ ] OSS-Fuzz (https://github.com/google/oss-fuzz/tree/master/projects/kryo) builds master with JDK 17, which fails for Kryo 6. Fix: build with JDK 25 and copy the runtime dependencies, works for master too: https://github.com/google/oss-fuzz/pull/16284 (open, needs approval by a past contributor of the project). Optionally a fuzzer for the chunked encoding of CompatibleFieldSerializer, which the three fuzzers don't reach.
+- [ ] OSS-Fuzz: a fuzzer for the chunked encoding of CompatibleFieldSerializer, which the three fuzzers don't reach. Optional.
 - [ ] Android: the sequenced collection wrappers on Android 35 aren't covered by tests, desugared lambdas are serialized silently with FieldSerializer (README note?), optional Kryo 5 backport of the `ExternalizableSerializer` `ClassValue` fix.
 - [ ] Bump the `kryo5` test dependency of `Kryo5RoundTripTest` after each 5.x release.
 
