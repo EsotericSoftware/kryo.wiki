@@ -132,5 +132,6 @@ Done: if setting final fields with reflection is denied, FieldSerializer sets th
 - [x] OSS-Fuzz builds Kryo with JDK 25, so it works for Kryo 6 and Kryo 5 (https://github.com/google/oss-fuzz/pull/16284)
 - [x] `LocaleSerializer` writes a locale with extensions, eg `en-US-u-ca-buddhist`, as a language tag, so the extensions are kept, like for locales with a script (https://github.com/EsotericSoftware/kryo/pull/1525)
 - [x] With the Kryo 5 format, the chunked field values of CompatibleFieldSerializer and TaggedFieldSerializer are read with the `maxArraySize` of the outer input (https://github.com/EsotericSoftware/kryo/pull/1529, Kryo 5: https://github.com/EsotericSoftware/kryo/pull/1528)
+- [x] Kryo 5 backports: the fixes from kryo-6 that can't affect data that reads today, eg the IO fixes, clear exceptions for corrupt data and `maxArraySize` for all arrays (https://github.com/EsotericSoftware/kryo/pull/1527). Not backported by decision: changes to copy and references (#1364, #1475, #1481), writes that would throw (#1358, #1360), type and version checks on read (#1355, #1359), generics (#1473), the sorted collection fallback (#1460), #1356, #1495, #1498, #1505
 
 Open items found in the reviews of kryo-6 are in [Kryo v6 Follow-ups](Kryo-v6-Follow-ups).
