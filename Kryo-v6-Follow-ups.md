@@ -3,7 +3,6 @@ Open items found in the reviews of kryo-6 and postponed, or still open, checked 
 **Fixes without a format change**
 
 - [ ] An application subclass of `TimeZone` without its own default serializer is read back as `TimeZone.getTimeZone(id)`, a different class.
-- [ ] `CalendarSerializer` creates the written `Calendar` class (`Calendar.Builder` for the buddhist and japanese calendars) and `TimeZoneSerializer` throws on write for an unknown ID instead of writing GMT. Branch `calendar-timezone`, undecided because the second is a behavior change.
 
 **Format changes** (gated with `Format.KRYO5`, golden file lengths and a MIGRATION entry)
 
