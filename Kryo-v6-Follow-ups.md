@@ -8,7 +8,7 @@ Open items found in the reviews of kryo-6 and postponed, or still open, checked 
 **Format changes** (gated with `Format.KRYO5`, golden file lengths and a MIGRATION entry)
 
 - [ ] `Arrays.asList`: a reference to the list from one of its elements resolves to the temporary `ArrayList`. Needs a copy of `CollectionSerializer.read` (~50 lines).
-- [ ] `LocaleSerializer` drops the extensions of a `Locale` without a script, like Kryo 5.
+- [ ] `LocaleSerializer` drops the extensions of a `Locale` without a script, eg `en-US-u-ca-buddhist`, like Kryo 5. Since https://github.com/EsotericSoftware/kryo/pull/1524 also when the default locale of the reader is the same locale. Fix: write a language tag also if `hasExtensions()`, not only with a script.
 - [ ] `ZonedDateTime` loses the offset in a DST overlap. Write the offset and read with `ZonedDateTime.ofLocal` (~15 lines).
 - [ ] The Kryo 5 format writes the registered type name (`java.util.TimeZone`, `java.nio.charset.Charset`, enums with bodies) where Kryo 5 wrote the implementation class. Both read both. Kept so far, documented in `Kryo5RoundTripTest.classNameDiffers`.
 
