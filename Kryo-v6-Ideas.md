@@ -5,6 +5,7 @@ Kryo 6 should be serialization compatible with Kryo 5.
 Kryo 6 reads data written by Kryo 5 with the Kryo 5 format, `kryo.setFormat(Format.KRYO5)` before registering classes, which makes Kryo's serializers and reference resolvers write and read the Kryo 5 format where the default format changed (https://github.com/EsotericSoftware/kryo/pull/1477, https://github.com/EsotericSoftware/kryo/pull/1478; replaces `Kryo5Compatibility`). See [MIGRATION.md](https://github.com/EsotericSoftware/kryo/blob/kryo-6/MIGRATION.md).
 
 - [x] The Kryo 5 format is tested against the released Kryo 5.7.1, a test dependency, in both directions: Kryo 6 reads what Kryo 5 writes, Kryo 5 reads what Kryo 6 writes with the Kryo 5 format, and both write the same bytes (https://github.com/EsotericSoftware/kryo/pull/1479)
+- [x] The Kryo 5 format resolves type variables like Kryo 5, so Kryo 6 reads Kryo 5 data with generic types that the default format resolves differently (https://github.com/EsotericSoftware/kryo/pull/1544)
 
 ### ✅ JDK 17 Baseline
 
@@ -135,5 +136,6 @@ Done: if setting final fields with reflection is denied, FieldSerializer sets th
 - [x] Kryo 5 backports: the fixes from kryo-6 that can't affect data that reads today, eg the IO fixes, clear exceptions for corrupt data and `maxArraySize` for all arrays (https://github.com/EsotericSoftware/kryo/pull/1527). Not backported by decision: changes to copy and references (#1364, #1475, #1481), writes that would throw (#1358, #1360), type and version checks on read (#1355, #1359), generics (#1473), the sorted collection fallback (#1460), #1356, #1495, #1498, #1505
 - [x] A `ZonedDateTime` with the later offset in an overlap, when clocks are set back, keeps its offset; Kryo 5 read it with the earlier offset, an hour off (https://github.com/EsotericSoftware/kryo/pull/1532)
 - [x] A `Calendar` is read with the class that was written instead of the calendar of the reader's default locale, and writing a time zone with an ID that `TimeZone.getTimeZone` doesn't know throws instead of it being read as GMT, except with the Kryo 5 format (https://github.com/EsotericSoftware/kryo/pull/1533)
+- [x] Generics: a type variable that a super class without type arguments binds, eg `T` of `Base<T>` for `Top<V> extends Bind` and `Bind extends Base<Integer>`, is resolved; Kryo 5 resolved it to the type argument of an enclosing object and wrote wrong values or threw (https://github.com/EsotericSoftware/kryo/pull/1543)
 
 Open items found in the reviews of kryo-6 are in [Kryo v6 Follow-ups](Kryo-v6-Follow-ups).
