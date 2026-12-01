@@ -29,4 +29,5 @@ Open items found in the reviews of kryo-6 and postponed, or still open, checked 
 
 **Kryo 5 line (master)**
 
+- [ ] Stack overflow breaks `StringBuffer`: if a stack overflow is the first use of `StringBuffer` in the JVM, `KryoException.addTrace` can't initialize it, and every later use of `StringBuffer` in the JVM throws `NoClassDefFoundError`. Fixed on kryo-6 by https://github.com/EsotericSoftware/kryo/pull/1568. For master after 5.8.0: initialize `StringBuffer` in a static initializer of `Kryo` (5 lines, local branch `soe-preinit`).
 - [ ] Docs: master's README and the CompatibleFieldSerializer Javadoc mention only lost references for skipped chunked data. Class and field names first written in a skipped field are unknown afterwards too, which makes the second half of `ChunkedEncodingTest.testLargeFields` fail on 5.7.1. A fix would change the Kryo 5 format.
